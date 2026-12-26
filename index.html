@@ -201,9 +201,12 @@ const mac=(f,g)=>[g*F[f][1]/100,g*F[f][2]/100,g*F[f][3]/100],kc=a=>4*a[0]+4*a[1]
 function portion(p,r,m,z=1){const t=tgs(p),T=t.kcal*SHD[m],Pt=t.P*SHD[m];let Pp=0,Cp=0,Ps=0,Cs=0,Pv=0,Cv=0;
 for(const f in r[2]){const a=mac(f,r[2][f]),k=kc(a),ro=F[f][5];if(ro=="p"){Pp+=a[1];Cp+=k}else if(ro=="v"){Pv+=a[1];Cv+=k}else{Ps+=a[1];Cs+=k}}
 const d=Pp*Cs-Ps*Cp;let kp=1,ks=1;if(Math.abs(d)>1e-6){kp=((Pt-Pv)*Cs-Ps*(T-Cv))/d;ks=(Pp*(T-Cv)-(Pt-Pv)*Cp)/d}
-kp=Math.min(2,Math.max(.5,kp));ks=Math.min(2.5,Math.max(.2,ks));const g={};let tot=[0,0,0],c=0;
+kp=Math.min(2,Math.max(.5,kp));ks=Math.min(2.5,Math.max(.2,ks));
+const mk=()=>{const g={};let tot=[0,0,0],c=0;
 for(const f in r[2]){const ro=F[f][5],q=r[2][f]*(ro=="p"?kp:ro=="v"?1:ks)*(ro=="v"?1:z),x=q<50?Math.round(q):Math.round(q/5)*5;g[f]=x;const a=mac(f,x);tot=tot.map((v,i)=>v+a[i]);c+=x/1000*F[f][4]}
-return{g,kcal:Math.round(kc(tot)),p:Math.round(tot[1]),cost:c}}
+return{g,kcal:Math.round(kc(tot)),p:Math.round(tot[1]),cost:c}};let o=mk();
+for(let it=0;it<4&&z>=1&&o.kcal<T*.96&&ks<3.5&&Cs>0;it++){ks=Math.min(3.5,ks*(1+(T*z-o.kcal)/Math.max(1,Cs*ks)));o=mk()}
+return o}
 
 const $=id=>document.getElementById(id),dayIso=d=>addD(S.wk,d),dName=d=>DJ[(dow(S.wk)+d)%7];
 function calcTd(){const df=Math.round((new Date(dk)-new Date(S.wk))/864e5);S.late=df>6;S.fut=df<0;td=Math.max(0,Math.min(6,df))}
