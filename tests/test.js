@@ -20,4 +20,5 @@ t("ancien code de partage accepté, code piégé refusé",()=>{const x=load(),b=
 t("saisie aberrante refusée",()=>{const x=load();x.run('U(0,"h","0");U(0,"a","");U(0,"w","82,5")');assert.equal(x.run("S.people[0].h"),175);assert.equal(x.run("S.people[0].a"),35);assert.equal(x.run("S.people[0].w"),82.5)});
 t("résumé d’usage conservé",()=>{const x=load();x.run('ev("onglet")');assert.equal(load(JSON.parse(x.store.rf3)).run("S.us.c.onglet"),1)});
 t("plan de plus d’un an : première étape",()=>{c.P=P({w:140,gw:75,r:.5,act:1.4});assert(/133 kg/.test(c.run("step1(P,tg(P))")))});
+t("parts : énergie tenue pour un enfant et un adulte, 9 recettes sur 10 à 5 % près",()=>{const e=c.run(`(()=>{const o=[];SHD=SH3;[{a:5,h:110,w:19,g:"m",s:"F"},{a:35,h:178,w:88,g:"m",s:"H"},{a:40,h:162,w:70,g:"l",gw:62,s:"F"}].forEach(v=>{const p=Object.assign(np(),v),k=tg(p).kcal;R.slice(0,NC).forEach(r=>{if(r[1]!=2)o.push(Math.abs(portion(p,r,r[1]).kcal/(k*SH3[r[1]])-1))})});return o.sort((a,b)=>a-b)})()`);assert(e[Math.floor(e.length*.9)]<.05,e[Math.floor(e.length*.9)])});
 console.log(n+" tests réussis");
