@@ -1,0 +1,23 @@
+// Lancer : node tests/test.js
+const assert=require("assert"),load=require("./charge.js");let n=0;const t=(nom,f)=>{f();n++;console.log("ok  "+nom)};
+const P=(o)=>Object.assign({n:"A",w:88.5,h:178,a:35,s:"H",act:1.5,g:"l",gw:72,md:"r",r:.75,gd:"",log:[]},o);
+const c=load(),tg=p=>{c.P=p;return c.run("tg(P)")};
+t("cas 1 : homme, 1 916 kcal, 159 g",()=>{const r=tg(P());assert.equal(r.kcal,1916);assert.equal(Math.round(r.P),159)});
+t("cas 2 : femme, 1 667 kcal",()=>assert.equal(tg(P({s:"F"})).kcal,1667));
+t("cas 3 : plancher de 1 500 kcal et avertissement",()=>{const r=tg(P({s:"F",w:75,h:165,gw:60,r:1,act:1.4}));assert.equal(r.kcal,1500);assert(r.wn.length)});
+t("cas 4 : date trop proche, 1 kg par semaine au plus",()=>{const r=tg(P({w:110,act:1.7,md:"d",gd:new Date(Date.now()+30*864e5).toISOString().slice(0,10)}));assert(r.re<=1.001);assert(r.wn.length)});
+t("cas 6 : dépense sous 1 500 kcal, aucun déficit",()=>{const r=tg(P({s:"F",a:60,h:155,w:55,gw:50,act:1.2}));assert.equal(r.kcal,1269);assert.equal(r.eta,null)});
+t("poids visé sous IMC 18,5 refusé",()=>{const r=tg(P({gw:50}));assert.equal(r.l,false);assert.equal(r.kcal,2741)});
+t("mineur et situation de santé : aucun déficit",()=>{assert(!tg(P({a:15})).l);assert(!tg(P({hs:1})).l)});
+t("boulgour, sauce soja, moutarde, sésame, bouillon, miel filtrés",()=>{const no=(k,re)=>{c.run(`S.ex={${k}:1}`);assert(!c.run(`R.map((r,i)=>i).filter(i=>i<NR&&okR(i)).map(i=>R[i][0]+"|"+Object.keys(R[i][2])+"|"+(DSTP[R[i][0]]||[]).join(" "))`).some(x=>re.test(x)),k)};no("g",/boulgour|sauce soja|\bpates|semoule/i);no("s",/tofu|sauce soja/i);no("w",/moutarde/i);no("z",/sésame/i);no("y",/bouillon/i);no("h",/miel/i);c.run("S.ex={}")});
+const REG=c.run("RGX.length");
+t("aucun repas interdit, 40 menus par régime",()=>{for(let g=0;g<REG;g++)for(const x of["","g","s","a"]){c.run(`S.rg=${g};S.ex=Object.assign({},RGX[${g}]${x?`,{${x}:1}`:""})`);for(let k=0;k<10;k++){c.run("gen()");assert(c.run("S.week.every(o=>o.every(okR))"),g+x)}}c.run("S.rg=0;S.ex={}")});
+t("poisson au moins une fois en halal et casher",()=>{for(const g of[5,6]){c.run(`S.rg=${g};S.ex=Object.assign({},RGX[${g}])`);for(let k=0;k<40;k++){c.run("gen()");assert(c.run("S.week.some(o=>isFi(o[1])||isFi(o[3]))"))}}c.run("S.rg=0;S.ex={}")});
+t("ancien menu incompatible remplacé au chargement",()=>{const b=c.run(`R.findIndex((r,i)=>i<NR&&r[1]==1&&r[2].boulgour)`),d=c.run("dk");const w=c.run("cpy(S.week)");w.forEach(o=>o[1]=b);const x=load({people:[P({log:[[d,88.5]]})],week:w,eat:{},ex:{g:1},chk:{},ob:1,wk:d,nm:3});assert(x.run("S.week.every(o=>okR(o[1]))"));assert(/Boulgour|boulgour/.test(x.run("S.nt")))});
+t("supprimer une personne garde les repas des autres",()=>{const x=load();x.run(`S.people=["A","B","C"].map(n=>Object.assign(np(),{n}));S.ob=1;snapAll();S.eat={"2026-01-01|0":[1],"2026-01-01|2":[3]};S.abs={"0|1|1":1,"0|1|2":1};del(1);del(1)`);assert.equal(x.run(`S.people.map(q=>q.n).join("")`),"AC");assert.equal(x.run(`JSON.stringify([S.eat,S.abs])`),'[{"2026-01-01|0":[1],"2026-01-01|1":[3]},{"0|1|1":1}]')});
+t("sauvegarde complète : aller-retour",()=>{const x=load();x.run(`S.ob=1;S.people[0].n="Zoé <b>";S.fav={3:1};S.bud=70;save()`);const k=x.run("bkTxt()");const y=load();y.K=k;y.run("impT(K);impGo()");const z=load(JSON.parse(y.store.rf3));assert.equal(z.run("S.people[0].n"),"Zoé <b>");assert.equal(z.run("S.bud"),70);assert(z.run("S.fav[3]"))});
+t("ancien code de partage accepté, code piégé refusé",()=>{const x=load(),b=o=>Buffer.from(JSON.stringify(o)).toString("base64");x.K=b({p:[P()],x:{g:1}});x.run("impT(K)");assert(x.run("!!IMP"));for(const m of[{people:[P()],bud:'"><img src=x onerror=1>'},{people:[P({log:[["<b>",70]]})]},{people:[]},{a:1}]){x.K=b(m);x.run("impT(K)");assert(!x.run("!!IMP"))}});
+t("saisie aberrante refusée",()=>{const x=load();x.run('U(0,"h","0");U(0,"a","");U(0,"w","82,5")');assert.equal(x.run("S.people[0].h"),175);assert.equal(x.run("S.people[0].a"),35);assert.equal(x.run("S.people[0].w"),82.5)});
+t("résumé d’usage conservé",()=>{const x=load();x.run('ev("onglet")');assert.equal(load(JSON.parse(x.store.rf3)).run("S.us.c.onglet"),1)});
+t("plan de plus d’un an : première étape",()=>{c.P=P({w:140,gw:75,r:.5,act:1.4});assert(/133 kg/.test(c.run("step1(P,tg(P))")))});
+console.log(n+" tests réussis");
