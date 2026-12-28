@@ -36,7 +36,7 @@ nav button{flex:1 1 auto;border:0;background:none;display:flex;flex-direction:co
 .pop{display:inline-block;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.pop{animation:none}}
 footer{color:var(--mu);font-size:12px;margin-top:18px}
 .g label.bt{position:relative;display:grid;place-items:center;min-height:44px;border:1px solid var(--bd);border-radius:12px;color:var(--tx);font-size:16px;cursor:pointer;text-align:center}.bt input{position:absolute;inset:0;opacity:0;cursor:pointer}summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
-.rt{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.rt button{min-width:44px;min-height:44px;padding:0}.rt .on{background:var(--ac);color:var(--ak);border-color:var(--ac)}
+.rt{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--zt),1fr));gap:var(--e2);margin:var(--e2) 0 var(--e1)}.rt button{min-height:var(--e7);padding:0;font-size:var(--t2)}.rt .on{background:var(--so);color:var(--ac);border-color:var(--ac);font-weight:var(--g3)}
 @keyframes jb{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}.ldd{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--ac);margin:0 6px;animation:jb 1s infinite}.ldd:nth-child(2){animation-delay:.15s}.ldd:nth-child(3){animation-delay:.3s}.ck2.on,.pop{animation:pp .28s ease-out}@keyframes pp{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}button:active{transform:scale(.97)}button{transition:transform .08s,background .15s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:359px){.mg{grid-template-columns:1fr}}
@@ -845,23 +845,27 @@ function impT(t){try{const a=JSON.parse(decodeURIComponent(escape(atob(t.trim())
 function impGo(){if(!IMP)return;const o=IMP;IMP=null;WIPED=1;try{localStorage.setItem("rf3",JSON.stringify(o))}catch(e){}location.reload()}
 S.cnt=S.cnt||{a:0,e:0,o:0};S.splash=!S.ob&&!(S.stp>0);if(S.splash)setTimeout(()=>{if(S.splash){S.splash=0;R_()}},1800);
 
-var FB={e:0,u:0,n:-1,m:"",t:"",st:"",sent:0};
+const FB0=()=>({e:0,u:0,n:-1,m:"",t:"",st:"",sent:0});let FBY=0;
+// L’avis en cours survit à l’ouverture de la messagerie (même si la page est rechargée)
+var FB=FB0();try{Object.assign(FB,JSON.parse(sessionStorage.getItem("rf3fb")||"{}"))}catch(e){}
+const fbKeep=()=>{try{sessionStorage.setItem("rf3fb",JSON.stringify(FB))}catch(e){}};
 var FBDB=null;
-function fbOpen(){FB.st="";FB.sent=0;S.fbv=1;R_();window.scrollTo(0,0)}
-function fbClose(){S.fbv=0;R_()}
-function fbSet(k,v){FB[k]=v;R_()}
-function fbRt(k,a,b,l1,l2){var h='<div class="rt">';for(var i=a;i<=b;i++)h+='<button class="'+(FB[k]===i?"on":"")+'" onclick="fbSet(\''+k+'\','+i+')">'+i+'</button>';return h+'</div><p class="m" style="display:flex;justify-content:space-between;margin-top:-6px"><span>'+l1+'</span><span>'+l2+'</span></p>'}
+function fbOpen(){FBY=window.scrollY||0;if(FB.sent)FB=FB0();FB.st="";S.fbv=1;R_();scrollTo(0,0)}
+function fbClose(){S.fbv=0;R_();scrollTo(0,FBY)}
+function fbSet(k,v){FB[k]=v;if(FB.st==k)FB.st="";fbKeep();R_()}
+function fbDone(){FB=FB0();FB.sent=1;fbKeep();R_();scrollTo(0,0)}
+const fbErr=()=>!FB.e?"e":!FB.u?"u":"";
+function fbStop(k){FB.st=k;R_();const x=$("fb_"+k);if(x&&x.focus){x.focus();if(x.scrollIntoView)x.scrollIntoView({block:"center"})}}
+function fbRt(k,a,b,q,l1,l2){let h="";for(let i=a;i<=b;i++)h+=`<button class="${FB[k]===i?"on":""}" aria-pressed="${FB[k]===i}" aria-label="${i} sur ${b}" onclick="fbSet('${k}',${i})">${i}</button>`;return`<section class="ui-c"><h2 id="fb_${k}" tabindex="-1">${q}</h2><div class="rt" role="group" aria-label="${q}">${h}</div><p class="ui-m" style="display:flex;justify-content:space-between;gap:var(--e3)"><span>${a} : ${l1}</span><span style="text-align:right">${b} : ${l2}</span></p>${FB.st==k?`<p class="ui-er" role="alert">Choisissez une note de ${a} à ${b}.</p>`:""}</section>`}
 function fbTxt(){return"Avis EAT IT! (version test)\n"+usTxt()+"\nFacilité d’usage : "+FB.e+"/5\nUtilité : "+FB.u+"/5\nRecommandation : "+(FB.n<0?"non renseignée":FB.n+"/10")+"\nCe qui manque : "+FB.m+"\nCommentaire : "+FB.t}
-function vFb(){
-if(FB.sent)return'<h1>Merci !</h1><div class="c"><p>Merci d’avoir pris le temps. Il aide à améliorer EAT IT! avant le lancement.</p></div><button class="pr" onclick="FB={e:0,u:0,n:-1,m:\'\',t:\'\',st:\'\',sent:0};fbClose()">Retour à l’application</button>';
-var nd=FB.st=="need"?'<p class="m wr">Merci de noter la facilité et l’utilité (1 à 5).</p>':"";var fb=nd+(FB.st=="err"?'<div class="c"><p class="m wr">Votre messagerie devrait s’être ouverte avec l’avis prêt à envoyer à eatitfoyertest@gmail.com. Sinon, copiez l’avis ci-dessous et envoyez-le à cette adresse (ou à la personne qui vous a invité). Puis touchez « C’est fait ».</p><textarea id="fbx" readonly>'+esc(fbTxt())+'</textarea><button onclick="cpT($(\'fbx\'))">Copier mon avis</button><button class="lk" onclick="FB.sent=1;FB.st=\'\';R_()">C’est fait</button></div>':"");
-return'<h1>Votre avis</h1><p class="m">Version test. Aucune donnée de poids, de profil ou de menu n’est jointe : seulement vos notes, votre texte et un résumé d’usage (nombre de jours et d’actions). Il part par e-mail à eatitfoyertest@gmail.com, et vous le relisez avant l’envoi.</p><div class="c"><h2>Facilité d’usage</h2>'+fbRt("e",1,5,"Compliqué","Très simple")+'<h2>Utilité au quotidien</h2>'+fbRt("u",1,5,"Pas utile","Très utile")+'<h2>Le recommanderiez-vous ?</h2>'+fbRt("n",0,10,"Pas du tout","Absolument")+'<label class="k">Ce qui manque ou ce qui bloque<textarea id="fbm" placeholder="Une fonction, un aliment, un écran peu clair…" onchange="FB.m=this.value">'+esc(FB.m)+'</textarea></label><label class="k" style="margin-top:10px">Autre commentaire<textarea id="fbt" onchange="FB.t=this.value">'+esc(FB.t)+'</textarea></label></div>'+fb+'<button class="pr" onclick="fbMail()">Envoyer par e-mail</button>'+(navigator.share?'<button onclick="fbSend()">Envoyer autrement (WhatsApp, SMS…)</button>':"")+'<button class="lk" onclick="fbClose()">Annuler</button>'}
-function fbMail(){var a=$("fbm"),c=$("fbt");if(a)FB.m=a.value;if(c)FB.t=c.value;if(!FB.e||!FB.u){FB.st="need";R_();return}FB.st="err";try{window.location.href="mailto:eatitfoyertest@gmail.com?subject="+encodeURIComponent("Avis EAT IT!")+"&body="+encodeURIComponent(fbTxt())}catch(e){}R_()}
-async function fbSend(){
-var a=$("fbm"),c=$("fbt");if(a)FB.m=a.value;if(c)FB.t=c.value;
-if(!FB.e||!FB.u){FB.st="need";R_();return}
-if(navigator.share){try{await navigator.share({title:"Avis EAT IT!",text:fbTxt()});FB.sent=1;FB.st=""}catch(e){FB.st=e&&e.name=="AbortError"?"":"err"}}else FB.st="err";
-R_()}
+function vFb(){const top=`<div class="ui"><div class="ui-h"><button class="ui-l" onclick="${FB.st=="mail"?"FB.st='';R_();scrollTo(0,0)":"fbClose()"}">${ico("retour")}${FB.st=="mail"?"Modifier mon avis":"Retour"}</button></div>`;
+if(FB.sent)return`<div class="ui"><h1 style="margin-top:var(--e5)">Merci !</h1><p style="margin:0 0 var(--e5)">Votre avis aide à améliorer EAT IT! avant le lancement.</p><button class="ui-b p" onclick="FB=FB0();fbKeep();fbClose()">Revenir à l’application</button></div>`;
+if(FB.st=="mail")return top+`<h1>Envoyez votre e-mail</h1><p style="margin:0 0 var(--e4)">Votre messagerie devrait s’être ouverte avec votre avis. Relisez-le, puis envoyez-le.</p><section class="ui-c"><h2>Rien ne s’est ouvert ?</h2><p style="margin:var(--e2) 0 var(--e3)">Copiez votre avis et envoyez-le à <b style="overflow-wrap:anywhere">eatitfoyertest@gmail.com</b> ou à la personne qui vous a invité.</p><textarea id="fbx" readonly rows="6" aria-label="Votre avis">${esc(fbTxt())}</textarea><button class="ui-b" style="margin-top:var(--e2)" onclick="cpT($('fbx'))">Copier mon avis</button><button class="ui-l" onclick="fbMail()">Rouvrir ma messagerie</button></section><div class="ui-s"><button class="ui-b p" onclick="fbDone()">J’ai envoyé mon avis</button></div></div>`;
+const tx=(k,id,l,ph)=>`<label class="ui-f">${l}<textarea id="${id}" maxlength="1500" rows="4"${ph?` placeholder="${ph}"`:""} oninput="FB.${k}=this.value;fbKeep()">${esc(FB[k])}</textarea></label>`;
+return top+`<h1>Votre avis sur l’application</h1><p style="margin:0 0 var(--e4)">Deux notes suffisent. Le reste est facultatif.</p>${fbRt("e",1,5,"Est-elle facile à utiliser ?","compliquée","très simple")}${fbRt("u",1,5,"Vous est-elle utile au quotidien ?","pas utile","très utile")}<section class="ui-c"><h2>Racontez-nous (facultatif)</h2><div style="display:grid;gap:var(--e4);margin-top:var(--e3)">${tx("m","fbm","Ce qui manque ou ce qui bloque","Une fonction, un aliment, un écran peu clair…")}${tx("t","fbt","Autre commentaire","")}</div></section>${fbRt("n",0,10,"La recommanderiez-vous ? (facultatif)","pas du tout","absolument")}
+<div class="ui-n"><p>Vos poids, votre profil et vos menus ne sont pas joints. L’avis contient vos notes, votre texte et un résumé d’usage : nombre de jours et d’actions. Il part à <span style="overflow-wrap:anywhere">eatitfoyertest@gmail.com</span>, et vous le relisez avant l’envoi.</p></div>${navigator.share?`<button class="ui-l" onclick="fbSend()">${ico("partage")}Envoyer autrement (WhatsApp, SMS…)</button>`:""}<div class="ui-s"><button class="ui-b p" onclick="fbMail()">Envoyer par e-mail</button></div></div>`}
+function fbMail(){const k=fbErr();if(k){fbStop(k);return}FB.st="mail";fbKeep();try{window.location.href="mailto:eatitfoyertest@gmail.com?subject="+encodeURIComponent("Avis EAT IT!")+"&body="+encodeURIComponent(fbTxt())}catch(e){}R_();scrollTo(0,0)}
+async function fbSend(){const k=fbErr();if(k){fbStop(k);return}try{await navigator.share({title:"Avis EAT IT!",text:fbTxt()});fbDone()}catch(e){if(!e||e.name!="AbortError"){FB.st="mail";R_();scrollTo(0,0)}}}
 
 function noStat(){try{return localStorage.getItem("eat_nostat")=="1"||navigator.globalPrivacyControl===true||navigator.doNotTrack=="1"}catch(e){return true}}
 function setStat(on){try{on?localStorage.removeItem("eat_nostat"):localStorage.setItem("eat_nostat","1")}catch(e){}toast(on?"Mesure d’usage autorisée.":"Mesure d’usage désactivée.");R_()}
