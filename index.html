@@ -600,7 +600,7 @@ function lockC(i){const q=S.people[i],n=esc(q.n);return`<div class="c"><b>🔒 $
 function pinC(i,q){return q.a<18||NEWI==i?"":`<p class="m" style="margin-top:14px"><b>Code de protection</b> (facultatif)</p>${q.pin?`<p class="m">Vos données sont masquées à chaque ouverture de l’application.</p><div class="g"><button onclick="pinLock()">Verrouiller</button><button onclick="pinDel(${i})">Retirer le code</button></div>`:`<p class="m">Demandé pour afficher votre poids et vos calories. Il protège des regards, sans chiffrer les données de ce téléphone.</p><div class="g"><input type="password" id="pinN" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 chiffres" aria-label="Nouveau code à 4 chiffres"><button onclick="pinSet(${i})">Protéger</button></div>`}`}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="hidden"){HID=Date.now();return}const q=S.people[S.me];if(HID&&Date.now()-HID>6e4&&q&&q.pin&&UNL>=0)pinLock()});
 // Onglet Aujourd’hui : le repas du moment d’abord, les autres repliés (DESIGN.md, section 6)
-const momN=()=>{const t=new Date(),h=t.getHours()+t.getMinutes()/60;return h<10.5?0:h<14.5?1:h<19?2:3},MOT=["Ce matin","Ce midi","La collation","Ce soir"];
+const momN=()=>{const t=new Date(),h=t.getHours()+t.getMinutes()/60;return h<10.5?0:h<14.5?1:h<18?2:3},MOT=["Ce matin","Ce midi","La collation","Ce soir"];
 // Calories : seulement pour qui les a demandées (p.kc), par défaut avec un objectif de perte de poids
 const kcOn=i=>{const p=S.people[i];return !!p&&sees(i)&&!S.nw&&p.a>=18&&(p.kc==null?p.g=="l":!!p.kc)};
 function kcSet(i,v){S.people[i].kc=v?1:0;save();R_()}
