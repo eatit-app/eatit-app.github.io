@@ -1,0 +1,48 @@
+# Lance les tests à chaque envoi, puis vérifie que le site en ligne est bien la bonne version.
+# En cas d’échec, GitHub prévient par e-mail la personne qui a fait l’envoi.
+name: Tests
+
+on:
+  push:
+    branches: [main, claude/grand-public]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests de l’application
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/test.js
+
+  en-ligne:
+    name: Version en ligne
+    needs: tests
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Comparer le site et le dépôt
+        run: |
+          for essai in $(seq 1 30); do
+            ok=1
+            for f in index.html sw.js mesure.js lang/en.js lang/es.js lang/it.js lang/legal.js; do
+              curl -fsS --max-time 30 "https://eatit-app.github.io/$f?v=$GITHUB_SHA-$essai" -o /tmp/f && cmp -s /tmp/f "$f" || { ok=0; break; }
+            done
+            if [ "$ok" = 1 ]; then echo "Le site en ligne est identique au dépôt."; exit 0; fi
+            echo "Pas encore à jour : $f"; sleep 20
+          done
+          echo "::error::Le site en ligne ne correspond pas au dépôt ($f)."
+          exit 1
