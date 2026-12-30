@@ -389,6 +389,7 @@ window.LGD=window.LGD||{};LGD.en={j:["Monday", "Tuesday", "Wednesday", "Thursday
 "Je connais le poids en grammes":"I know the weight in grams",
 "Estimation à l’œil, donc approximative.":"Estimated by eye, so approximate.",
 "Sauces et matières grasses comptent aussi.":"Sauces and fats count too.",
+"Crédits photos":"Photo credits",
 "Personne {}":"Person {}",
 "version traditionnelle":"traditional version",
 "{} œuf{s}":"{} [egg|eggs]",

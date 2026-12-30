@@ -389,6 +389,7 @@ window.LGD=window.LGD||{};LGD.it={j:["lunedì", "martedì", "mercoledì", "giove
 "Je connais le poids en grammes":"Conosco il peso in grammi",
 "Estimation à l’œil, donc approximative.":"Stima a occhio, quindi approssimativa.",
 "Sauces et matières grasses comptent aussi.":"Contano anche salse e grassi.",
+"Crédits photos":"Crediti fotografici",
 "Personne {}":"Persona {}",
 "version traditionnelle":"versione tradizionale",
 "{} œuf{s}":"{} [uovo|uova]",
