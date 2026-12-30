@@ -1,4 +1,5 @@
-# Lance les tests à chaque envoi, puis vérifie que le site en ligne est bien la bonne version.
+# Lance les tests à chaque envoi. Le site n’est publié que s’ils réussissent, puis on vérifie la version en ligne.
+# Réglage nécessaire sur GitHub : Settings > Pages > Source > « GitHub Actions ».
 # En cas d’échec, GitHub prévient par e-mail la personne qui a fait l’envoi.
 name: Tests
 
@@ -24,9 +25,39 @@ jobs:
           node-version: 22
       - run: node tests/test.js
 
+  publier:
+    name: Publication du site
+    needs: tests
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Préparer les fichiers du site
+        run: |
+          mkdir site
+          cp -r *.html *.js *.png manifest.webmanifest lang photos site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: site
+        uses: actions/deploy-pages@v4
+
   en-ligne:
     name: Version en ligne
-    needs: tests
+    needs: publier
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
