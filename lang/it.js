@@ -2972,5 +2972,7 @@ window.LGD=window.LGD||{};LGD.it={j:["lunedì", "martedì", "mercoledì", "giove
 "Banane et graines de tournesol":"Banana e semi di girasole",
 "Pomme et graines de tournesol":"Mela e semi di girasole",
 "Orange et graines de tournesol":"Arancia e semi di girasole",
+"Lavez ou épluchez le fruit, puis coupez-le en morceaux.":"Lava o sbuccia la frutta, poi tagliala a pezzi.",
+"Parsemez de graines de tournesol et servez.":"Cospargi di semi di girasole e servi.",
 "décembre":"dicembre"
 }};

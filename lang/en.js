@@ -2972,5 +2972,7 @@ window.LGD=window.LGD||{};LGD.en={j:["Monday", "Tuesday", "Wednesday", "Thursday
 "Banane et graines de tournesol":"Banana and sunflower seeds",
 "Pomme et graines de tournesol":"Apple and sunflower seeds",
 "Orange et graines de tournesol":"Orange and sunflower seeds",
+"Lavez ou épluchez le fruit, puis coupez-le en morceaux.":"Wash or peel the fruit, then cut it into pieces.",
+"Parsemez de graines de tournesol et servez.":"Sprinkle with sunflower seeds and serve.",
 "décembre":"December"
 }};
