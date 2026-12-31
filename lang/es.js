@@ -3073,7 +3073,6 @@ window.LGD=window.LGD||{};LGD.es={j:["lunes", "martes", "miércoles", "jueves", 
 ", les parts partent de votre poids actuel : 280 kcal par jour sont ajoutées, une moyenne européenne pour neuf mois. Vos besoins réels peuvent être différents. Suivez d’abord les conseils de votre médecin ou de votre sage-femme.":", las raciones parten de tu peso actual: se añaden 280 kcal al día, una media europea para los nueve meses. Tus necesidades reales pueden ser diferentes. Sigue ante todo los consejos de tu médico o de tu matrona.",
 "Je suis dans l’une de ces situations : grossesse ou allaitement, maladie ou traitement qui influence l’alimentation (diabète, maladie rénale…), opération de l’obésité, perte de poids involontaire, trouble du comportement alimentaire passé ou présent.":"Estoy en una de estas situaciones: embarazo o lactancia, enfermedad o tratamiento que influye en la alimentación (diabetes, enfermedad renal…), operación de obesidad, pérdida de peso involuntaria, trastorno alimentario pasado o presente.",
 "Pendant l’allaitement, les besoins augmentent d’environ 500 kcal par jour : ces parts n’en tiennent pas compte. Mangez à votre faim.":"Durante la lactancia, las necesidades aumentan unas 500 kcal al día: estas raciones no lo tienen en cuenta. Come según tu apetito.",
-"Maladie rénale, diabète traité, trouble alimentaire : ces quantités sont générales et ne remplacent pas celles données par votre équipe de soin.":"Enfermedad renal, diabetes tratada, trastorno alimentario: estas cantidades son generales y no sustituyen las indicadas por tu equipo sanitario.",
 "Vitamine B12 : à surveiller.":"Vitamina B12: hay que vigilarla.",
 "Une alimentation végétarienne peut en apporter trop peu. Demandez conseil à votre médecin ou à un diététicien.":"Una alimentación vegetariana puede aportar demasiado poca. Pide consejo a tu médico o a un dietista.",
 "Sans produits laitiers, le calcium peut manquer : choisissez des boissons végétales enrichies en calcium et une eau riche en calcium.":"Sin lácteos, puede faltar calcio: elige bebidas vegetales enriquecidas con calcio y un agua rica en calcio.",
@@ -3083,5 +3082,8 @@ window.LGD=window.LGD||{};LGD.es={j:["lunes", "martes", "miércoles", "jueves", 
 "Parlez-en rapidement à votre médecin, surtout si vous ne l’avez pas cherché ou si vous êtes fatigué.":"Coméntalo pronto con tu médico, sobre todo si no lo buscabas o si sientes cansancio.",
 "jusqu’à {} kg par semaine":"hasta {} kg por semana",
 "Calcium : les menus en apportent souvent moins que le repère européen. Proposez en plus un verre de lait, un yaourt ou une boisson végétale enrichie en calcium.":"Calcio: los menús suelen aportar menos que la referencia europea. Ofrece además un vaso de leche, un yogur o una bebida vegetal enriquecida con calcio.",
-"Vitamine D : les repas ne suffisent pas toujours. Parlez-en à son médecin.":"Vitamina D: las comidas no siempre bastan. Coméntalo con su médico."
+"Vitamine D : les repas ne suffisent pas toujours. Parlez-en à son médecin.":"Vitamina D: las comidas no siempre bastan. Coméntalo con su médico.",
+"Maladie rénale : n’utilisez pas ces quantités.":"Enfermedad renal: no uses estas cantidades.",
+"Elles peuvent apporter trop de protéines.":"Pueden aportar demasiadas proteínas.",
+"Diabète traité, opération de l’obésité ou trouble alimentaire : suivez d’abord les quantités de votre équipe de soin.":"Diabetes tratada, operación de obesidad o trastorno alimentario: sigue primero las cantidades de tu equipo sanitario."
 }};

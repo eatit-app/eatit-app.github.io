@@ -3073,7 +3073,6 @@ window.LGD=window.LGD||{};LGD.en={j:["Monday", "Tuesday", "Wednesday", "Thursday
 ", les parts partent de votre poids actuel : 280 kcal par jour sont ajoutées, une moyenne européenne pour neuf mois. Vos besoins réels peuvent être différents. Suivez d’abord les conseils de votre médecin ou de votre sage-femme.":", portions start from your current weight: 280 kcal a day are added, a European average over nine months. Your real needs may be different. Follow the advice of your doctor or midwife first.",
 "Je suis dans l’une de ces situations : grossesse ou allaitement, maladie ou traitement qui influence l’alimentation (diabète, maladie rénale…), opération de l’obésité, perte de poids involontaire, trouble du comportement alimentaire passé ou présent.":"I am in one of these situations: pregnant or breastfeeding, an illness or treatment that affects diet (diabetes, kidney disease…), weight-loss surgery, unintended weight loss, a past or present eating disorder.",
 "Pendant l’allaitement, les besoins augmentent d’environ 500 kcal par jour : ces parts n’en tiennent pas compte. Mangez à votre faim.":"While breastfeeding, needs rise by about 500 kcal a day: these portions don’t take that into account. Eat according to your hunger.",
-"Maladie rénale, diabète traité, trouble alimentaire : ces quantités sont générales et ne remplacent pas celles données par votre équipe de soin.":"Kidney disease, treated diabetes, eating disorder: these amounts are general and don’t replace those given by your care team.",
 "Vitamine B12 : à surveiller.":"Vitamin B12: keep an eye on it.",
 "Une alimentation végétarienne peut en apporter trop peu. Demandez conseil à votre médecin ou à un diététicien.":"A vegetarian diet may not provide enough. Ask your doctor or a dietitian for advice.",
 "Sans produits laitiers, le calcium peut manquer : choisissez des boissons végétales enrichies en calcium et une eau riche en calcium.":"Without dairy, calcium may be lacking: choose calcium-fortified plant drinks and a calcium-rich water.",
@@ -3083,5 +3082,8 @@ window.LGD=window.LGD||{};LGD.en={j:["Monday", "Tuesday", "Wednesday", "Thursday
 "Parlez-en rapidement à votre médecin, surtout si vous ne l’avez pas cherché ou si vous êtes fatigué.":"Talk to your doctor soon, especially if you didn’t intend it or if you feel tired.",
 "jusqu’à {} kg par semaine":"up to {} kg a week",
 "Calcium : les menus en apportent souvent moins que le repère européen. Proposez en plus un verre de lait, un yaourt ou une boisson végétale enrichie en calcium.":"Calcium: the menus often provide less than the European reference. Offer an extra glass of milk, a yogurt or a calcium-fortified plant drink.",
-"Vitamine D : les repas ne suffisent pas toujours. Parlez-en à son médecin.":"Vitamin D: meals aren’t always enough. Talk to their doctor."
+"Vitamine D : les repas ne suffisent pas toujours. Parlez-en à son médecin.":"Vitamin D: meals aren’t always enough. Talk to their doctor.",
+"Maladie rénale : n’utilisez pas ces quantités.":"Kidney disease: don’t use these amounts.",
+"Elles peuvent apporter trop de protéines.":"They may provide too much protein.",
+"Diabète traité, opération de l’obésité ou trouble alimentaire : suivez d’abord les quantités de votre équipe de soin.":"Treated diabetes, weight-loss surgery or an eating disorder: follow your care team’s amounts first."
 }};
