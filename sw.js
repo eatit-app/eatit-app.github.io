@@ -1,6 +1,6 @@
 // Réseau d'abord, pour toujours avoir la dernière version ; copie locale si le réseau manque.
 const CACHE = "eatit-2";
-const FILES = ["./", "manifest.webmanifest", "icone-192.png", "icone-512.png", "confidentialite.html", "mentions-legales.html", "credits-photos.html", "lang/en.js", "lang/es.js", "lang/it.js", "lang/legal.js"];
+const FILES = ["./", "manifest.webmanifest", "icone-192.png", "icone-512.png", "conditions.html", "confidentialite.html", "mentions-legales.html", "credits-photos.html", "lang/en.js", "lang/es.js", "lang/it.js", "lang/legal.js"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
