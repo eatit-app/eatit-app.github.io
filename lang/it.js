@@ -479,7 +479,7 @@ window.LGD=window.LGD||{};LGD.it={j:["lunedì", "martedì", "mercoledì", "giove
 "la paume de l’adulte qui sert, sans les doigts, sur l’épaisseur d’un doigt.":"il palmo dell’adulto che serve, senza le dita, spesso un dito.",
 "ce qui tient dans le creux de la main.":"quello che sta nel cavo della mano.",
 "un morceau de la taille du pouce.":"un pezzo grande come il pollice.",
-"rases.":"rasi.",
+"rases. Viande, poisson et tofu coupés en petits dés.":"rasi. Carne, pesce e tofu tagliati a dadini.",
 "de taille moyenne.":"di grandezza media.",
 "une petite boîte de conserve, égouttée.":"una scatoletta piccola, sgocciolata.",
 "la mesurette fournie, environ 30 g.":"il misurino incluso, circa 30 g.",

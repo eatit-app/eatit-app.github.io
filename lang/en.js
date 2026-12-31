@@ -479,7 +479,7 @@ window.LGD=window.LGD||{};LGD.en={j:["Monday", "Tuesday", "Wednesday", "Thursday
 "la paume de l’adulte qui sert, sans les doigts, sur l’épaisseur d’un doigt.":"the palm of the adult serving, without the fingers, one finger thick.",
 "ce qui tient dans le creux de la main.":"what fits in a cupped hand.",
 "un morceau de la taille du pouce.":"a piece the size of your thumb.",
-"rases.":"level.",
+"rases. Viande, poisson et tofu coupés en petits dés.":"level. Meat, fish and tofu cut into small dice.",
 "de taille moyenne.":"medium-sized.",
 "une petite boîte de conserve, égouttée.":"a small tin, drained.",
 "la mesurette fournie, environ 30 g.":"the scoop provided, about 30 g.",
