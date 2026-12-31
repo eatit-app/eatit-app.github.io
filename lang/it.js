@@ -2976,5 +2976,12 @@ window.LGD=window.LGD||{};LGD.it={j:["lunedì", "martedì", "mercoledì", "giove
 "Orange et graines de tournesol":"Arancia e semi di girasole",
 "Lavez ou épluchez le fruit, puis coupez-le en morceaux.":"Lava o sbuccia la frutta, poi tagliala a pezzi.",
 "Parsemez de graines de tournesol et servez.":"Cospargi di semi di girasole e servi.",
-"décembre":"dicembre"
+"décembre":"dicembre",
+"Cuisines du monde":"Cucine del mondo",
+"Cuisine française":"Cucina francese",
+"Cuisine italienne":"Cucina italiana",
+"Cuisine méditerranéenne":"Cucina mediterranea",
+"Cuisine africaine":"Cucina africana",
+"Cuisine asiatique":"Cucina asiatica",
+"Cuisine américaine":"Cucina americana"
 }};

@@ -2976,5 +2976,12 @@ window.LGD=window.LGD||{};LGD.en={j:["Monday", "Tuesday", "Wednesday", "Thursday
 "Orange et graines de tournesol":"Orange and sunflower seeds",
 "Lavez ou épluchez le fruit, puis coupez-le en morceaux.":"Wash or peel the fruit, then cut it into pieces.",
 "Parsemez de graines de tournesol et servez.":"Sprinkle with sunflower seeds and serve.",
-"décembre":"December"
+"décembre":"December",
+"Cuisines du monde":"World cuisines",
+"Cuisine française":"French cuisine",
+"Cuisine italienne":"Italian cuisine",
+"Cuisine méditerranéenne":"Mediterranean cuisine",
+"Cuisine africaine":"African cuisine",
+"Cuisine asiatique":"Asian cuisine",
+"Cuisine américaine":"American cuisine"
 }};
