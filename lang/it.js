@@ -3110,5 +3110,9 @@ window.LGD=window.LGD||{};LGD.it={j:["lunedì", "martedì", "mercoledì", "giove
 "Santé":"Salute",
 "Une question de santé":"Una domanda sulla salute",
 "Maladie, traitement, grossesse, allaitement ou trouble alimentaire ? Dites-le dans votre profil : aucune perte de poids ne sera calculée.":"Malattia, terapia, gravidanza, allattamento o disturbo alimentare? Indicalo nel tuo profilo: non verrà calcolata alcuna perdita di peso.",
-"Je ne suis pas concerné":"Non mi riguarda"
+"Je ne suis pas concerné":"Non mi riguarda",
+"Réservé aux 18 ans et plus. En continuant, vous acceptez les conditions d’utilisation.":"Riservato a chi ha almeno 18 anni. Continuando, accetti le condizioni d’uso.",
+"Santé des enfants":"Salute dei bambini",
+"Une maladie impose une alimentation particulière à un enfant (reins, diabète…) ? Dites-le dans son profil : sa part ne sera plus affichée.":"Una malattia impone un’alimentazione particolare a un bambino (reni, diabete…)? Indicalo nel suo profilo: la sua porzione non sarà più mostrata.",
+"Aucun enfant concerné":"Nessun bambino interessato"
 }};

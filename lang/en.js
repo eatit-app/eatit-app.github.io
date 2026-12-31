@@ -3110,5 +3110,9 @@ window.LGD=window.LGD||{};LGD.en={j:["Monday", "Tuesday", "Wednesday", "Thursday
 "Santé":"Health",
 "Une question de santé":"A health question",
 "Maladie, traitement, grossesse, allaitement ou trouble alimentaire ? Dites-le dans votre profil : aucune perte de poids ne sera calculée.":"Illness, treatment, pregnancy, breastfeeding or an eating disorder? Say so in your profile: no weight loss will be calculated.",
-"Je ne suis pas concerné":"This doesn’t apply to me"
+"Je ne suis pas concerné":"This doesn’t apply to me",
+"Réservé aux 18 ans et plus. En continuant, vous acceptez les conditions d’utilisation.":"For people aged 18 and over. By continuing, you accept the terms of use.",
+"Santé des enfants":"Children’s health",
+"Une maladie impose une alimentation particulière à un enfant (reins, diabète…) ? Dites-le dans son profil : sa part ne sera plus affichée.":"Does an illness require a special diet for a child (kidneys, diabetes…)? Say so in their profile: their portion will no longer be shown.",
+"Aucun enfant concerné":"No child concerned"
 }};
