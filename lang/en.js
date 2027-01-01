@@ -2973,6 +2973,8 @@ window.LGD=window.LGD||{};LGD.en={j:["Monday", "Tuesday", "Wednesday", "Thursday
 "Des plats simples et familiers, pour les enfants et toute la famille. Chacun garde sa part.":"Simple, familiar dishes for children and the whole family. Everyone keeps their own portion.",
 "Créer le menu de la semaine":"Create this week’s menu",
 "Menu P’tites fourchettes créé.":"Little forks menu created.",
+"Quel jour ?":"Which day?",
+"Il remplace le plat déjà prévu ce jour-là.":"It replaces the dish already planned for that day.",
 "Cuisines du monde":"World cuisines",
 "Cuisine française":"French cuisine",
 "Cuisine italienne":"Italian cuisine",

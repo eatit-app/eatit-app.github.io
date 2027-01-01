@@ -2973,6 +2973,8 @@ window.LGD=window.LGD||{};LGD.it={j:["lunedì", "martedì", "mercoledì", "giove
 "Des plats simples et familiers, pour les enfants et toute la famille. Chacun garde sa part.":"Piatti semplici e conosciuti, per i bambini e tutta la famiglia. Ognuno mantiene la sua porzione.",
 "Créer le menu de la semaine":"Crea il menu della settimana",
 "Menu P’tites fourchettes créé.":"Menu Piccole forchette creato.",
+"Quel jour ?":"Quale giorno?",
+"Il remplace le plat déjà prévu ce jour-là.":"Sostituisce il piatto già previsto quel giorno.",
 "Cuisines du monde":"Cucine del mondo",
 "Cuisine française":"Cucina francese",
 "Cuisine italienne":"Cucina italiana",
